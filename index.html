@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Web App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .todo-container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="todo-container">
+        <h2>To-Do List App</h2>
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <input type="datetime-local" id="taskTime">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const taskInput = document.getElementById("taskInput");
+            const taskTime = document.getElementById("taskTime");
+            const taskList = document.getElementById("taskList");
+
+            if (taskInput.value === "") return;
+
+            const li = document.createElement("li");
+            li.innerHTML = `<span>${taskInput.value} (Due: ${taskTime.value})</span>
+        <button onclick="completeTask(this)">Complete</button>
+        <button onclick="editTask(this)">Edit</button>
+        <button onclick="deleteTask(this)">Delete</button>`;
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+            taskTime.value = "";
+        }
+
+        function completeTask(btn) {
+            const li = btn.parentElement;
+            li.querySelector('span').classList.toggle("completed");
+        }
+
+        function editTask(btn) {
+            const li = btn.parentElement;
+            const span = li.querySelector("span");
+            const currentText = span.textContent;
+            const newText = prompt("Edit task:", currentText);
+            if (newText) span.textContent = newText;
+        }
+
+        function deleteTask(btn) {
+            const li = btn.parentElement;
+            li.remove();
+        }
+    </script>
+</body>
+
+</html>
